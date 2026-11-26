@@ -1,5 +1,3 @@
-"""Разбор и вычисление конфигурации."""
-
 from operator import add, pow
 from pathlib import Path
 
@@ -19,16 +17,13 @@ OPERATIONS = {"add": add, "power": pow, "minimum": min}
 
 
 class TranslationError(ValueError):
-    """Ошибка входной конфигурации с координатами."""
-
+    pass
 
 def located_error(node, message):
     position = getattr(node, "meta", node)
     return TranslationError(f"{position.line}:{position.column}: {message}")
 
-
 class Evaluator(Interpreter):
-    """Вычисляет разобранные значения и хранит объявленные константы."""
 
     def __init__(self):
         self.constants = {}
@@ -98,7 +93,6 @@ class Evaluator(Interpreter):
 
 
 def translate(source):
-    """Преобразует учебную конфигурацию в текст YAML."""
     try:
         tree = PARSER.parse(source)
     except UnexpectedInput as error:

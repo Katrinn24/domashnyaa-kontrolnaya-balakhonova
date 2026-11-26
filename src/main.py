@@ -1,5 +1,3 @@
-"""Команда преобразования файла в YAML."""
-
 import argparse
 import sys
 from pathlib import Path
@@ -8,7 +6,6 @@ from translator import TranslationError, translate
 
 
 def main(argv=None):
-    """Записывает YAML в stdout или диагностику в stderr."""
     parser = argparse.ArgumentParser(
         description="Конфигурация варианта 2 → YAML"
     )
