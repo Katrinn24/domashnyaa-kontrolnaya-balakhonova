@@ -1,0 +1,25 @@
+start: declaration* value
+declaration: value "->" NAME ";"
+
+?value: integer | array | dictionary | expression
+integer: SIGNED_INTEGER
+array: "#(" value* ")"
+dictionary: "{" [entry ("," entry)* ","?] "}"
+entry: NAME "=" value
+
+expression: "[" item+ "]"
+?item: integer | NAME | operator
+operator: "+"      -> add
+        | _POWER   -> power
+        | _MINIMUM -> minimum
+
+_POWER.2: "pow()"
+_MINIMUM.2: "min()"
+NAME: /[_a-z]+/
+SIGNED_INTEGER: /[+-]?\d+/
+LINE_COMMENT: /REM(?=[ \t\r\n]|$)[^\r\n]*/
+BLOCK_COMMENT: /\/\*(?s:.*?)\*\//
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
