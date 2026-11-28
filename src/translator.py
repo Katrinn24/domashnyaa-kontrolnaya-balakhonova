@@ -14,6 +14,9 @@ PARSER = Lark.open(
     maybe_placeholders=False,
 )
 OPERATIONS = {"add": add, "power": pow, "minimum": min}
+RESULT_COUNT = 1
+BINARY_OPERAND_COUNT = 2
+MIN_EXPONENT = 0
 
 
 class TranslationError(ValueError):
@@ -69,7 +72,7 @@ class Evaluator(Interpreter):
                 stack.append(self.visit(item))
             else:
                 self.apply_operation(stack, item)
-        if len(stack) != 1:
+        if len(stack) != RESULT_COUNT:
             raise located_error(tree, "должно остаться одно значение")
         return stack.pop()
 
@@ -81,13 +84,13 @@ class Evaluator(Interpreter):
             raise located_error(name, message) from error
 
     def apply_operation(self, stack, item):
-        if len(stack) < 2:
+        if len(stack) < BINARY_OPERAND_COUNT:
             raise located_error(item, "операции нужны два операнда")
         right = stack.pop()
         left = stack.pop()
         if not isinstance(left, int) or not isinstance(right, int):
             raise located_error(item, "операция принимает только числа")
-        if item.data == "power" and right < 0:
+        if item.data == "power" and right < MIN_EXPONENT:
             raise located_error(item, "нужна неотрицательная степень")
         stack.append(OPERATIONS[item.data](left, right))
 
